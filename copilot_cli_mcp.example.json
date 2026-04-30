@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "personalMemory": {
+      "type": "local",
+      "command": "python",
+      "args": [
+        "C:\\junk\\programs\\memoryVault\\personal_memory_app\\memory_mcp_server.py"
+      ],
+      "env": {},
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

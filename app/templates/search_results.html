@@ -1,0 +1,65 @@
+{% if results %}
+<div class="memory-grid">
+    {% for item in results %}
+    <article class="{{ item.card_classes }}">
+        <div class="card-topline">
+            <span class="badge type">{{ item.item_type|humanize }}</span>
+            <span class="badge area">{{ item.life_area|humanize }}</span>
+            <span class="badge status status-{{ item.status|css_token }}">{{ item.status|humanize }}</span>
+            <span class="badge priority priority-{{ item.priority|css_token }}">{{ item.priority|humanize }}</span>
+        </div>
+
+        <h3><a href="{{ request.url_for('view_memory', memory_id=item.id) }}">{{ item.title or "Untitled Memory" }}</a></h3>
+        {% if item.detail_preview %}
+        <p class="preview">{{ item.detail_preview }}</p>
+        {% endif %}
+
+        <div class="signal-row">
+            {% if item.is_overdue %}<span class="signal overdue">Overdue</span>{% endif %}
+            {% if item.is_today_reminder %}<span class="signal today">Reminder Today</span>{% endif %}
+            {% if item.reminder_datetime and not item.is_today_reminder %}<span class="signal">Reminder {{ item.reminder_datetime }}</span>{% endif %}
+            {% if item.due_date %}<span class="signal">Due {{ item.due_date }}</span>{% endif %}
+        </div>
+
+        {% if item.tags %}
+        <div class="tag-row">
+            {% for tag in item.tags %}
+            <a class="tag" href="{{ search_url(request, 'tag:' ~ tag) }}">{{ tag }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if item.linked_entities %}
+        <div class="entity-row">
+            {% for entity in item.linked_entities %}
+            <a class="entity" href="{{ search_url(request, 'entity:' ~ entity.value) }}">{{ entity.type|humanize }}: {{ entity.value }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="card-footer">
+            <span>Updated {{ item.updated_date or "unknown" }}</span>
+            <div class="card-actions">
+                <a class="text-button" href="{{ request.url_for('view_memory', memory_id=item.id) }}">View</a>
+                <a class="text-button" href="{{ request.url_for('edit_memory_form', memory_id=item.id) }}">Edit</a>
+                {% if not item.is_done and not item.is_archived %}
+                <form action="{{ request.url_for('mark_done', memory_id=item.id) }}" method="post">
+                    <button class="text-button" type="submit">Done</button>
+                </form>
+                {% endif %}
+                {% if not item.is_archived %}
+                <form action="{{ request.url_for('archive_memory', memory_id=item.id) }}" method="post" data-confirm="Archive this memory?">
+                    <button class="text-button danger" type="submit">Archive</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>{{ empty_message }}</p>
+    <a class="button" href="{{ request.url_for('add_memory_form') }}">Add Memory</a>
+</div>
+{% endif %}

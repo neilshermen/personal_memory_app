@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% import "_taxonomy_select.html" as taxonomy_select %}
+
+{% block content %}
+<section class="shell form-page">
+    <div class="page-title-row">
+        <div>
+            <p class="eyebrow">Capture</p>
+            <h1>Add Memory</h1>
+        </div>
+        <a class="button secondary" href="{{ request.url_for('home') }}">Back to Search</a>
+    </div>
+
+    <form class="memory-form" action="{{ request.url_for('add_memory') }}" method="post">
+        {% if form_errors %}
+        <div class="form-errors" role="alert">
+            <h2>Fix these fields</h2>
+            <ul>
+                {% for error in form_errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <section class="form-section">
+            <h2>What is it?</h2>
+            <label>Title
+                <input name="title" value="{{ item.title }}" required>
+            </label>
+            <label>Details
+                <textarea name="details" rows="5">{{ item.details }}</textarea>
+            </label>
+            <div class="form-grid">
+                <label>Item Type
+                    <select name="item_type">
+                        {{ taxonomy_select.options(taxonomy.itemTypes, item.item_type) }}
+                    </select>
+                </label>
+                <label>Priority
+                    <select name="priority">
+                        {{ taxonomy_select.options(taxonomy.priorities, item.priority) }}
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Where does it belong?</h2>
+            <div class="form-grid">
+                <label>Life Area
+                    <select name="life_area">
+                        {{ taxonomy_select.options(taxonomy.lifeAreas, item.life_area) }}
+                    </select>
+                </label>
+                <label>Tags
+                    <input name="tags" value="{{ item.tags|join(', ') }}" placeholder="python, family, finance">
+                </label>
+            </div>
+            <label>Search Hints
+                <input name="search_hints" value="{{ item.search_hints|join(', ') }}" placeholder="second brain, thing to remember">
+            </label>
+        </section>
+
+        <section class="form-section">
+            <h2>Does it need action?</h2>
+            <div class="form-grid three">
+                <label>Action Type
+                    <select name="action_type">
+                        {{ taxonomy_select.options(taxonomy.actionTypes, item.action_type) }}
+                    </select>
+                </label>
+                <label>Status
+                    <select name="status">
+                        {{ taxonomy_select.options(taxonomy.statuses, item.status) }}
+                    </select>
+                </label>
+                <label>Search Mode
+                    <select name="search_mode">
+                        {{ taxonomy_select.options(taxonomy.searchModes, item.search_mode) }}
+                    </select>
+                </label>
+            </div>
+            <label>Due Date
+                <input type="date" name="due_date" value="{{ item.due_date }}">
+            </label>
+        </section>
+
+        <section class="form-section">
+            <h2>Should I be reminded?</h2>
+            <div class="form-grid three">
+                <label>Reminder Type
+                    <select name="reminder_type">
+                        {{ taxonomy_select.options(taxonomy.reminderTypes, item.reminder_type) }}
+                    </select>
+                </label>
+                <label>Reminder Date/Time
+                    <input type="datetime-local" name="reminder_datetime" value="{{ item.input_reminder_datetime }}">
+                </label>
+                <label>Recurrence
+                    <input name="recurrence" value="{{ item.recurrence }}" placeholder="Every weekday, every 2 weeks">
+                </label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>What is it connected to?</h2>
+            <div class="form-grid three">
+                <label>Person
+                    <input name="person" value="{{ item|entity_value('person') }}">
+                </label>
+                <label>Project
+                    <input name="project" value="{{ item|entity_value('project') }}">
+                </label>
+                <label>Topic
+                    <input name="topic" value="{{ item|entity_value('topic') }}">
+                </label>
+                <label>Place
+                    <input name="place" value="{{ item|entity_value('place') }}">
+                </label>
+                <label>Organization
+                    <input name="organization" value="{{ item|entity_value('organization') }}">
+                </label>
+                <label>Event
+                    <input name="event" value="{{ item|entity_value('event') }}">
+                </label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Extra context</h2>
+            <label>Source / Context
+                <input name="source_context" value="{{ item.source_context }}">
+            </label>
+            <label>Notes
+                <textarea name="notes" rows="4">{{ item.notes }}</textarea>
+            </label>
+        </section>
+
+        <div class="form-actions">
+            <button type="submit">Save Memory</button>
+            <a class="button secondary" href="{{ request.url_for('home') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

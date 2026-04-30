@@ -1,0 +1,9 @@
+{% macro options(options, current) -%}
+    {% set values = options or [] %}
+    {% if current and current not in values %}
+    <option value="{{ current }}" selected>{{ current|humanize }} (not in taxonomy)</option>
+    {% endif %}
+    {% for option in values %}
+    <option value="{{ option }}" {% if current == option %}selected{% endif %}>{{ option|humanize }}</option>
+    {% endfor %}
+{%- endmacro %}

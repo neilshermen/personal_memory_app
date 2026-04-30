@@ -1,0 +1,443 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Personal Memory App
+      - heading "User Guide for the Web App and Local MCP Server" [level=1] [ref=e7]
+      - paragraph [ref=e8]: Use the web app when you want a visual review surface. Use the MCP server when you want Codex, VS Code Copilot, or Copilot CLI to save and retrieve memories while you work. Both paths use the same local XML datastore.
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - text: "App folder:"
+          - code [ref=e11]: personal_memory_app\
+        - generic [ref=e12]:
+          - text: "Datastore:"
+          - code [ref=e13]: data\memory_database.xml
+        - generic [ref=e14]: "MCP transport: stdio"
+        - generic [ref=e15]: Print-ready guide
+  - generic [ref=e16]:
+    - complementary [ref=e17]:
+      - paragraph [ref=e18]: Contents
+      - link "What This System Does" [ref=e19] [cursor=pointer]:
+        - /url: "#what"
+      - link "Creating Good Memories" [ref=e20] [cursor=pointer]:
+        - /url: "#capture"
+      - link "Using The Web App" [ref=e21] [cursor=pointer]:
+        - /url: "#web"
+      - link "Using The MCP Server" [ref=e22] [cursor=pointer]:
+        - /url: "#mcp"
+      - link "Search Patterns" [ref=e23] [cursor=pointer]:
+        - /url: "#search"
+      - link "Run And Configure" [ref=e24] [cursor=pointer]:
+        - /url: "#run"
+      - link "Maintenance" [ref=e25] [cursor=pointer]:
+        - /url: "#maintenance"
+      - button "Print or Save PDF" [ref=e26] [cursor=pointer]
+    - main [ref=e27]:
+      - generic [ref=e28]:
+        - heading "What This System Does" [level=2] [ref=e29]
+        - paragraph [ref=e30]: The system is a lightweight personal memory store. A memory can be a note, task, reminder, decision, fact, idea, follow-up, thing to tell someone, or archive-only record.
+        - generic [ref=e31]:
+          - generic [ref=e32]:
+            - heading "One datastore" [level=3] [ref=e33]
+            - paragraph [ref=e34]:
+              - text: The web app and MCP server both read and write
+              - code [ref=e35]: data\memory_database.xml
+              - text: . Anything saved through one surface is visible through the other.
+          - generic [ref=e36]:
+            - heading "Two access paths" [level=3] [ref=e37]
+            - paragraph [ref=e38]: The web app is best for browsing, editing, and quick review. MCP is best for capture and retrieval from an AI coding session.
+          - generic [ref=e39]:
+            - heading "Local-first" [level=3] [ref=e40]
+            - paragraph [ref=e41]: The data is stored on this Windows machine. Back up the XML file if the memories matter.
+        - generic [ref=e42]:
+          - strong [ref=e43]: "Rule of thumb:"
+          - text: Use the web app for weekly cleanup. Use MCP for in-the-moment capture while details are fresh.
+      - generic [ref=e44]:
+        - heading "Creating Good Memories" [level=2] [ref=e45]
+        - heading "Minimum required information" [level=3] [ref=e46]
+        - paragraph [ref=e47]:
+          - text: The minimum required field is
+          - strong [ref=e48]: Title
+          - text: . The web form marks Title as required, and the MCP
+          - code [ref=e49]: add_memory
+          - text: tool validates that title is present.
+        - paragraph [ref=e50]:
+          - text: "If you provide only a title, the app still creates a usable memory with defaults:"
+          - code [ref=e51]: item_type=note
+          - text: ","
+          - code [ref=e52]: life_area=personal
+          - text: ","
+          - code [ref=e53]: action_type=none
+          - text: ","
+          - code [ref=e54]: reminder_type=none
+          - text: ","
+          - code [ref=e55]: search_mode=referenceOnly
+          - text: ","
+          - code [ref=e56]: status=open
+          - text: ", and"
+          - code [ref=e57]: priority=medium
+          - text: .
+        - heading "Minimum useful information" [level=3] [ref=e58]
+        - paragraph [ref=e59]: To get the most value later, capture enough structure for search and quick views. A strong minimum is title, details, item type, life area, tags, and one entity such as person, project, or topic.
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - heading "For a task" [level=3] [ref=e62]
+            - list [ref=e63]:
+              - listitem [ref=e64]:
+                - text: Use
+                - code [ref=e65]: item_type=task
+                - text: or
+                - code [ref=e66]: followUp
+                - text: .
+              - listitem [ref=e67]:
+                - text: Set
+                - code [ref=e68]: search_mode=actionNeeded
+                - text: and
+                - code [ref=e69]: status=open
+                - text: .
+              - listitem [ref=e70]:
+                - text: Add
+                - code [ref=e71]: action_type
+                - text: ", priority, due date, and project/person if known."
+          - generic [ref=e72]:
+            - heading "For a reminder" [level=3] [ref=e73]
+            - list [ref=e74]:
+              - listitem [ref=e75]:
+                - text: Use
+                - code [ref=e76]: item_type=reminder
+                - text: or a task with reminder details.
+              - listitem [ref=e77]:
+                - text: Set
+                - code [ref=e78]: reminder_type
+                - text: and
+                - code [ref=e79]: reminder_datetime
+                - text: .
+              - listitem [ref=e80]: Use recurrence for daily, weekly, monthly, yearly, or custom patterns.
+          - generic [ref=e81]:
+            - heading "For knowledge" [level=3] [ref=e82]
+            - list [ref=e83]:
+              - listitem [ref=e84]:
+                - text: Use
+                - code [ref=e85]: item_type=fact
+                - text: ","
+                - code [ref=e86]: decision
+                - text: ","
+                - code [ref=e87]: idea
+                - text: ", or"
+                - code [ref=e88]: note
+                - text: .
+              - listitem [ref=e89]:
+                - text: Use
+                - code [ref=e90]: search_mode=referenceOnly
+                - text: unless it needs action.
+              - listitem [ref=e91]:
+                - text: Put source or context in
+                - code [ref=e92]: source_context
+                - text: .
+          - generic [ref=e93]:
+            - heading "For people" [level=3] [ref=e94]
+            - list [ref=e95]:
+              - listitem [ref=e96]: Use the person field for people you may ask, tell, call, or email.
+              - listitem [ref=e97]:
+                - text: Use
+                - code [ref=e98]: item_type=messageToTell
+                - text: for things to tell someone later.
+              - listitem [ref=e99]:
+                - text: Use entity search later, for example
+                - code [ref=e100]: entity:Raj
+                - text: .
+        - generic [ref=e101]:
+          - strong [ref=e102]: Avoid title-only capture for important items.
+          - text: A title is enough to save, but details, tags, and entities are what make the memory easy to recover months later.
+      - generic [ref=e103]:
+        - heading "Using The Web App" [level=2] [ref=e104]
+        - paragraph [ref=e105]: The web app is the easiest way to scan, edit, and clean up memories.
+        - list [ref=e106]:
+          - listitem [ref=e107]:
+            - strong [ref=e108]: Search or review recent memories.
+            - text: Open the home page to see recent memories. Type a plain keyword or a filter query into search.
+          - listitem [ref=e109]:
+            - strong [ref=e110]: Add a memory.
+            - text: Use Add Memory. Fill Title at minimum. Add details, type, life area, tags, status, dates, reminders, and linked entities when useful.
+          - listitem [ref=e111]:
+            - strong [ref=e112]: View a memory.
+            - text: Open a memory to see its full details, dates, linked entities, and history.
+          - listitem [ref=e113]:
+            - strong [ref=e114]: Edit a memory.
+            - text: Use Edit Memory when a record needs better tags, a new due date, a clearer title, or a corrected status.
+          - listitem [ref=e115]:
+            - strong [ref=e116]: Mark done or archive.
+            - text: Mark done for completed work. Archive when the memory should leave active views but remain searchable.
+          - listitem [ref=e117]:
+            - strong [ref=e118]: Use quick views.
+            - text: Quick views surface open tasks, reminders, important items, waiting items, ideas, decisions, facts, work items, and archived items.
+        - heading "Rewarding web habits" [level=3] [ref=e119]
+        - list [ref=e120]:
+          - listitem [ref=e121]: Do a short weekly pass through Open Tasks, Waiting Items, Important Memories, and Archived Items.
+          - listitem [ref=e122]: Promote vague notes into tasks when they need action.
+          - listitem [ref=e123]: Archive aggressively once active value is gone. Archiving preserves history without cluttering active views.
+          - listitem [ref=e124]:
+            - text: Use consistent tags. Prefer
+            - code [ref=e125]: cloud-appointment
+            - text: or
+            - code [ref=e126]: cloud appointment
+            - text: consistently instead of alternating.
+      - generic [ref=e127]:
+        - heading "Using The MCP Server" [level=2] [ref=e128]
+        - paragraph [ref=e129]: The MCP server is a stdio child process. Codex or Copilot starts it when needed. You normally do not leave it running in a terminal.
+        - table [ref=e131]:
+          - rowgroup [ref=e132]:
+            - row "MCP tool What to use it for" [ref=e133]:
+              - columnheader "MCP tool" [ref=e134]
+              - columnheader "What to use it for" [ref=e135]
+          - rowgroup [ref=e136]:
+            - row "memory_ping Checks that the server can start and reports the XML datastore path." [ref=e137]:
+              - cell "memory_ping" [ref=e138]:
+                - code [ref=e139]: memory_ping
+              - cell "Checks that the server can start and reports the XML datastore path." [ref=e140]
+            - row "get_memory_taxonomy Returns valid item types, life areas, statuses, priorities, reminder types, and search modes." [ref=e141]:
+              - cell "get_memory_taxonomy" [ref=e142]:
+                - code [ref=e143]: get_memory_taxonomy
+              - cell "Returns valid item types, life areas, statuses, priorities, reminder types, and search modes." [ref=e144]
+            - row "list_memory_quick_views Lists quick view keys such as open-tasks, important, waiting, work, archived." [ref=e145]:
+              - cell "list_memory_quick_views" [ref=e146]:
+                - code [ref=e147]: list_memory_quick_views
+              - cell "Lists quick view keys such as open-tasks, important, waiting, work, archived." [ref=e148]
+            - row "list_recent_memories Returns recently updated memories, with optional archived items." [ref=e149]:
+              - cell "list_recent_memories" [ref=e150]:
+                - code [ref=e151]: list_recent_memories
+              - cell "Returns recently updated memories, with optional archived items." [ref=e152]
+            - row "get_memory Fetches one memory by ID, for example MEM-0001." [ref=e153]:
+              - cell "get_memory" [ref=e154]:
+                - code [ref=e155]: get_memory
+              - cell "Fetches one memory by ID, for example MEM-0001." [ref=e156]
+            - row "search_memories Searches by text plus filters such as item_type, status, priority, tag, and entity." [ref=e157]:
+              - cell "search_memories" [ref=e158]:
+                - code [ref=e159]: search_memories
+              - cell "Searches by text plus filters such as item_type, status, priority, tag, and entity." [ref=e160]
+            - row "get_memory_quick_view Returns the same curated views that the web app exposes." [ref=e161]:
+              - cell "get_memory_quick_view" [ref=e162]:
+                - code [ref=e163]: get_memory_quick_view
+              - cell "Returns the same curated views that the web app exposes." [ref=e164]
+            - row "add_memory Creates a new memory. The title is required." [ref=e165]:
+              - cell "add_memory" [ref=e166]:
+                - code [ref=e167]: add_memory
+              - cell "Creates a new memory. The title is required." [ref=e168]
+            - row "update_memory Updates an existing memory. Omitted fields stay unchanged." [ref=e169]:
+              - cell "update_memory" [ref=e170]:
+                - code [ref=e171]: update_memory
+              - cell "Updates an existing memory. Omitted fields stay unchanged." [ref=e172]
+            - row "mark_memory_done Marks an item done and records a completion date." [ref=e173]:
+              - cell "mark_memory_done" [ref=e174]:
+                - code [ref=e175]: mark_memory_done
+              - cell "Marks an item done and records a completion date." [ref=e176]
+            - row "archive_memory Archives an item and moves it into archived search mode." [ref=e177]:
+              - cell "archive_memory" [ref=e178]:
+                - code [ref=e179]: archive_memory
+              - cell "Archives an item and moves it into archived search mode." [ref=e180]
+        - heading "Useful AI prompts" [level=3] [ref=e181]
+        - generic [ref=e182]:
+          - generic [ref=e183]:
+            - generic [ref=e184]: Capture a structured memory
+            - button "Copy" [ref=e185] [cursor=pointer]
+          - generic [ref=e186]: "Use personalMemory to add a memory: title: Follow up with Raj about the cloud appointment demo details: Ask whether he wants the next walkthrough to focus on deployment or UI. item_type: followUp life_area: work action_type: ask search_mode: actionNeeded status: open priority: high tags: cloud appointment, demo person: Raj project: memoryVault"
+        - generic [ref=e187]:
+          - generic [ref=e188]:
+            - generic [ref=e189]: Search from an AI session
+            - button "Copy" [ref=e190] [cursor=pointer]
+          - generic [ref=e191]: "Search personalMemory for: itemType:task status:open priority:high Then summarize the top 5 results and include memory IDs."
+        - generic [ref=e192]:
+          - strong [ref=e193]: Be deliberate with write tools.
+          - text: Adding, updating, marking done, and archiving change your real XML datastore when the configured server points at the normal app folder.
+        - heading "Tips for MCP usage" [level=3] [ref=e194]
+        - list [ref=e195]:
+          - listitem [ref=e196]: Ask the assistant to include memory IDs in search results before you update or archive anything.
+          - listitem [ref=e197]: When adding a memory through MCP, give field names explicitly. That reduces guessing.
+          - listitem [ref=e198]:
+            - text: Use
+            - code [ref=e199]: get_memory_taxonomy
+            - text: if you forget valid values.
+          - listitem [ref=e200]:
+            - text: Use
+            - code [ref=e201]: memory_ping
+            - text: after configuration to confirm the server is looking at the intended XML file.
+      - generic [ref=e202]:
+        - heading "Search Patterns" [level=2] [ref=e203]
+        - paragraph [ref=e204]: Search accepts plain keywords and filter-style queries. Filters can be typed in the web app or passed through MCP search.
+        - generic [ref=e205]:
+          - generic [ref=e206]:
+            - generic [ref=e207]: Search examples
+            - button "Copy" [ref=e208] [cursor=pointer]
+          - generic [ref=e209]: python xml itemType:task status:open lifeArea:work priority:high tag:finance entity:Raj reminderType:daily searchMode:actionNeeded
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - heading "Text search" [level=3] [ref=e212]
+            - paragraph [ref=e213]: Searches title, details, tags, hints, entities, dates, status fields, source context, notes, and generated keywords.
+          - generic [ref=e214]:
+            - heading "Filter search" [level=3] [ref=e215]
+            - paragraph [ref=e216]:
+              - text: Use fields such as
+              - code [ref=e217]: itemType
+              - text: ","
+              - code [ref=e218]: status
+              - text: ","
+              - code [ref=e219]: lifeArea
+              - text: ","
+              - code [ref=e220]: priority
+              - text: ","
+              - code [ref=e221]: tag
+              - text: ", and"
+              - code [ref=e222]: entity
+              - text: .
+        - heading "High-value queries" [level=3] [ref=e223]
+        - list [ref=e224]:
+          - listitem [ref=e225]:
+            - code [ref=e226]: itemType:task status:open
+            - text: for active work.
+          - listitem [ref=e227]:
+            - code [ref=e228]: searchMode:waiting
+            - text: for blocked or delegated items.
+          - listitem [ref=e229]:
+            - code [ref=e230]: tag:finance
+            - text: for a topic area.
+          - listitem [ref=e231]:
+            - code [ref=e232]: entity:Raj
+            - text: for everything connected to a person.
+          - listitem [ref=e233]:
+            - code [ref=e234]: priority:critical status:open
+            - text: for urgent work.
+      - generic [ref=e235]:
+        - heading "Run And Configure On Windows" [level=2] [ref=e236]
+        - paragraph [ref=e237]:
+          - text: These steps assume the app lives at
+          - code [ref=e238]: C:\junk\programs\memoryVault\personal_memory_app
+          - text: . Run commands from PowerShell.
+        - heading "Run the web app" [level=3] [ref=e239]
+        - list [ref=e240]:
+          - listitem [ref=e241]: Open PowerShell.
+          - listitem [ref=e242]: Create and activate a virtual environment, install dependencies, and run Uvicorn.
+          - listitem [ref=e243]:
+            - text: Open
+            - code [ref=e244]: http://127.0.0.1:8000
+            - text: in your browser.
+        - generic [ref=e245]:
+          - generic [ref=e246]:
+            - generic [ref=e247]: PowerShell
+            - button "Copy" [ref=e248] [cursor=pointer]
+          - generic [ref=e249]: cd C:\junk\programs\memoryVault\personal_memory_app python -m venv .venv .\.venv\Scripts\Activate.ps1 python -m pip install -r requirements.txt python -m uvicorn main:app --reload
+        - heading "Run tests" [level=3] [ref=e250]
+        - paragraph [ref=e251]: Use this after changes to confirm both the web app and MCP integration still work.
+        - generic [ref=e252]:
+          - generic [ref=e253]:
+            - generic [ref=e254]: PowerShell
+            - button "Copy" [ref=e255] [cursor=pointer]
+          - generic [ref=e256]: cd C:\junk\programs\memoryVault\personal_memory_app .\.venv\Scripts\Activate.ps1 python -m pytest tests\test_web_and_mcp.py -q
+        - heading "Understand how MCP starts" [level=3] [ref=e257]
+        - paragraph [ref=e258]:
+          - text: The MCP script path is
+          - code [ref=e259]: C:\junk\programs\memoryVault\personal_memory_app\memory_mcp_server.py
+          - text: . It uses stdio, so direct execution appears to wait silently for protocol messages. That is normal.
+        - generic [ref=e260]:
+          - generic [ref=e261]:
+            - generic [ref=e262]: Manual smoke command
+            - button "Copy" [ref=e263] [cursor=pointer]
+          - generic [ref=e264]: cd C:\junk\programs\memoryVault\personal_memory_app .\.venv\Scripts\Activate.ps1 python memory_mcp_server.py
+        - generic [ref=e265]: For day-to-day use, configure Codex or Copilot to launch the script. Do not run a separate persistent MCP web server.
+        - heading "Configure VS Code Copilot" [level=3] [ref=e266]
+        - list [ref=e267]:
+          - listitem [ref=e268]: Open VS Code.
+          - listitem [ref=e269]:
+            - text: "Run Command Palette:"
+            - code [ref=e270]: "MCP: Open User Configuration"
+            - text: . Use workspace configuration instead only if you want this server tied to one repo.
+          - listitem [ref=e271]:
+            - text: Paste or merge the JSON below into the opened
+            - code [ref=e272]: mcp.json
+            - text: .
+          - listitem [ref=e273]: Start or restart the server from VS Code's MCP controls.
+          - listitem [ref=e274]:
+            - text: Open Copilot Chat in Agent mode and ask it to use
+            - code [ref=e275]: personalMemory
+            - text: .
+        - generic [ref=e276]:
+          - generic [ref=e277]:
+            - generic [ref=e278]: VS Code mcp.json
+            - button "Copy" [ref=e279] [cursor=pointer]
+          - generic [ref=e280]: "{ \"servers\": { \"personalMemory\": { \"type\": \"stdio\", \"command\": \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\.venv\\\\Scripts\\\\python.exe\", \"args\": [ \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\memory_mcp_server.py\" ], \"cwd\": \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\" } } }"
+        - heading "Configure GitHub Copilot CLI" [level=3] [ref=e281]
+        - list [ref=e282]:
+          - listitem [ref=e283]:
+            - text: Create the folder
+            - code [ref=e284]: C:\Users\User\.copilot
+            - text: if it does not exist.
+          - listitem [ref=e285]:
+            - text: Edit
+            - code [ref=e286]: C:\Users\User\.copilot\mcp-config.json
+            - text: .
+          - listitem [ref=e287]: Paste or merge the JSON below.
+          - listitem [ref=e288]:
+            - text: Start Copilot CLI and run
+            - code [ref=e289]: /mcp show
+            - text: or ask it to call
+            - code [ref=e290]: memory_ping
+            - text: .
+        - generic [ref=e291]:
+          - generic [ref=e292]:
+            - generic [ref=e293]: Copilot CLI mcp-config.json
+            - button "Copy" [ref=e294] [cursor=pointer]
+          - generic [ref=e295]: "{ \"mcpServers\": { \"personalMemory\": { \"type\": \"local\", \"command\": \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\.venv\\\\Scripts\\\\python.exe\", \"args\": [ \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\memory_mcp_server.py\" ], \"env\": {}, \"tools\": [\"*\"] } } }"
+        - heading "Configure Codex" [level=3] [ref=e296]
+        - list [ref=e297]:
+          - listitem [ref=e298]:
+            - text: Open
+            - code [ref=e299]: C:\Users\User\.codex\config.toml
+            - text: .
+          - listitem [ref=e300]: Append the TOML below.
+          - listitem [ref=e301]: Restart Codex so it reloads MCP server definitions.
+          - listitem [ref=e302]:
+            - text: Ask Codex to call
+            - code [ref=e303]: personalMemory.memory_ping
+            - text: or to search recent memories.
+        - generic [ref=e304]:
+          - generic [ref=e305]:
+            - generic [ref=e306]: Codex config.toml
+            - button "Copy" [ref=e307] [cursor=pointer]
+          - generic [ref=e308]: "[mcp_servers.personalMemory] command = \"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\.venv\\\\Scripts\\\\python.exe\" args = [\"C:\\\\junk\\\\programs\\\\memoryVault\\\\personal_memory_app\\\\memory_mcp_server.py\"] [mcp_servers.personalMemory.tools.memory_ping] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.get_memory_taxonomy] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.list_memory_quick_views] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.list_recent_memories] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.get_memory] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.search_memories] approval_mode = \"approve\" [mcp_servers.personalMemory.tools.get_memory_quick_view] approval_mode = \"approve\""
+        - generic [ref=e309]:
+          - strong [ref=e310]: Why use the virtual environment Python path?
+          - text: It guarantees the host process uses the dependencies installed for this app, including the MCP Python SDK. If you use global Python instead, replace the command path with
+          - code [ref=e311]: python
+          - text: only after installing
+          - code [ref=e312]: requirements.txt
+          - text: globally.
+      - generic [ref=e313]:
+        - heading "Maintenance" [level=2] [ref=e314]
+        - generic [ref=e315]:
+          - generic [ref=e316]:
+            - heading "Back up the datastore" [level=3] [ref=e317]
+            - paragraph [ref=e318]:
+              - text: Back up
+              - code [ref=e319]: data\memory_database.xml
+              - text: . It is the source of truth for both the web app and MCP server.
+          - generic [ref=e320]:
+            - heading "Reset tool discovery" [level=3] [ref=e321]
+            - paragraph [ref=e322]:
+              - text: If you add or rename MCP tools, restart the host. In VS Code, use
+              - code [ref=e323]: "MCP: Reset Cached Tools"
+              - text: if the old tool list sticks.
+          - generic [ref=e324]:
+            - heading "Watch for duplicate capture" [level=3] [ref=e325]
+            - paragraph [ref=e326]: Before adding a new memory through MCP, search for related items. Updating an existing memory is often better than creating a duplicate.
+          - generic [ref=e327]:
+            - heading "Use history as confidence" [level=3] [ref=e328]
+            - paragraph [ref=e329]: Each save appends a history entry. If a memory has been edited several times, trust the latest fields but keep the record instead of starting over.
+        - heading "Suggested weekly review" [level=3] [ref=e330]
+        - list [ref=e331]:
+          - listitem [ref=e332]: Open the web app.
+          - listitem [ref=e333]: Review Open Tasks, Waiting Items, Important Memories, and Today's Reminders.
+          - listitem [ref=e334]: Mark completed items done.
+          - listitem [ref=e335]: Archive inactive items.
+          - listitem [ref=e336]: Improve weak memories by adding tags, entities, and clearer details.
+      - paragraph [ref=e337]:
+        - text: Generated for
+        - code [ref=e338]: personal_memory_app\
+        - text: . Use the browser print dialog to save this guide as PDF.

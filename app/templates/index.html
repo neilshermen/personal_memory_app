@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="search-hero">
+    <div class="shell search-shell">
+        <h1>{{ app_title }}</h1>
+        <form class="search-form" action="{{ request.url_for('search') }}" method="get">
+            <input id="main-search" type="search" name="q" value="{{ query }}" placeholder="Search memories, people, tags, tasks, facts..." autofocus>
+            <button type="submit">Search</button>
+            <a class="button secondary" href="{{ request.url_for('add_memory_form') }}">Add Memory</a>
+        </form>
+
+        <div class="chip-row" aria-label="Quick filters">
+            <a class="chip urgent" href="{{ request.url_for('quick_view', view_key='today-reminders') }}">Today's Reminders</a>
+            <a class="chip" href="{{ request.url_for('quick_view', view_key='open-tasks') }}">Open Tasks</a>
+            <a class="chip important" href="{{ request.url_for('quick_view', view_key='important') }}">Important</a>
+            <a class="chip" href="{{ request.url_for('quick_view', view_key='waiting') }}">Waiting</a>
+            <a class="chip" href="{{ request.url_for('quick_view', view_key='someday') }}">Someday Ideas</a>
+            <a class="chip muted" href="{{ request.url_for('quick_view', view_key='archived') }}">Archive</a>
+        </div>
+    </div>
+</section>
+
+<section class="shell content-band">
+    <div class="section-heading">
+        <h2>{{ result_title }}</h2>
+        <span>{{ results|length }} item{% if results|length != 1 %}s{% endif %}</span>
+    </div>
+    {% include "search_results.html" %}
+</section>
+{% endblock %}

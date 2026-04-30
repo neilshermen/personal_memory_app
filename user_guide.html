@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Memory App User Guide</title>
+  <link rel="icon" href="data:,">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5b6673;
+      --line: #d8dde4;
+      --blue: #2563eb;
+      --green: #0f766e;
+      --amber: #a16207;
+      --red: #b42318;
+      --code-bg: #101827;
+      --code-ink: #e5e7eb;
+      --shadow: 0 18px 42px rgba(31, 41, 51, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: 2.8rem;
+    }
+
+    .subtitle {
+      max-width: 880px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f9fafb;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 10px 24px rgba(31, 41, 51, 0.08);
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 0;
+      border-top: 1px solid #eef1f5;
+      color: var(--ink);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .toc a:first-of-type {
+      border-top: 0;
+    }
+
+    .print-button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 9px 10px;
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      background: var(--green);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .content {
+      display: grid;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .section {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .section h2 {
+      font-size: 1.65rem;
+    }
+
+    .section h3 {
+      margin-top: 20px;
+      font-size: 1.08rem;
+    }
+
+    .section p {
+      margin: 12px 0 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      max-width: 100%;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfd;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    ul,
+    ol {
+      margin: 12px 0 0;
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--green);
+      border-radius: 6px;
+      background: #ecfdf5;
+    }
+
+    .callout.warning {
+      border-left-color: var(--amber);
+      background: #fffbeb;
+    }
+
+    .callout.danger {
+      border-left-color: var(--red);
+      background: #fff1f2;
+    }
+
+    .table-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      background: var(--paper);
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f6f8;
+      color: #334155;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      padding: 0.12rem 0.34rem;
+      border-radius: 4px;
+      background: #eef2f7;
+      color: #172033;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .code-block {
+      max-width: 100%;
+      min-width: 0;
+      margin-top: 14px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--code-bg);
+      color: var(--code-ink);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+    }
+
+    .copy-button {
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+      font-family: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .step-list {
+      counter-reset: steps;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .step-list li {
+      counter-increment: steps;
+      position: relative;
+      padding-left: 42px;
+    }
+
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      h1 {
+        font-size: 2.1rem;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .grid,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+
+    @media print {
+      @page {
+        size: Letter;
+        margin: 0.55in;
+      }
+
+      body {
+        background: #ffffff;
+        color: #111827;
+        font-size: 11pt;
+      }
+
+      .hero,
+      .section,
+      .toc,
+      .card {
+        box-shadow: none;
+      }
+
+      .hero-inner,
+      .layout {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero {
+        border-bottom: 1px solid #999999;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .toc,
+      .no-print,
+      .copy-button {
+        display: none !important;
+      }
+
+      .content {
+        display: block;
+      }
+
+      .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 0;
+        padding: 0 0 18px;
+        margin: 0 0 18px;
+      }
+
+      .section + .section {
+        border-top: 1px solid #cccccc;
+        padding-top: 18px;
+      }
+
+      .grid,
+      .grid.three {
+        display: block;
+      }
+
+      .card {
+        break-inside: avoid;
+        margin: 10px 0;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 9.5pt;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 8.5pt;
+      }
+
+      a {
+        color: #111827;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <p style="padding: 24px; font-family: system-ui, sans-serif;">
+      Loading the React user guide. If this message stays visible, check your internet connection so the React CDN scripts can load.
+    </p>
+  </div>
+
+  <script>
+    const h = React.createElement;
+
+    const appPath = String.raw`C:\junk\programs\memoryVault\personal_memory_app`;
+    const scriptPath = String.raw`C:\junk\programs\memoryVault\personal_memory_app\memory_mcp_server.py`;
+    const venvPython = String.raw`C:\junk\programs\memoryVault\personal_memory_app\.venv\Scripts\python.exe`;
+    const codexConfigPath = String.raw`C:\Users\User\.codex\config.toml`;
+    const codexSkillPath = String.raw`C:\Users\User\.codex\skills\personal-memory-mcp`;
+    const copilotCliConfigPath = String.raw`C:\Users\User\.copilot\mcp-config.json`;
+    const skillCompanionPrompt = String.raw`C:\Users\User\.codex\skills\personal-memory-mcp\references\copilot-cli-companion-prompt.md`;
+
+    const snippets = {
+      webSetup: String.raw`cd C:\junk\programs\memoryVault\personal_memory_app
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload`,
+      webOpen: String.raw`http://127.0.0.1:8000`,
+      tests: String.raw`cd C:\junk\programs\memoryVault\personal_memory_app
+.\.venv\Scripts\Activate.ps1
+python -m pytest tests\test_web_and_mcp.py -q`,
+      mcpManualCheck: String.raw`cd C:\junk\programs\memoryVault\personal_memory_app
+.\.venv\Scripts\Activate.ps1
+python memory_mcp_server.py`,
+      vscodeMcp: String.raw`{
+  "servers": {
+    "personalMemory": {
+      "type": "stdio",
+      "command": "C:\\junk\\programs\\memoryVault\\personal_memory_app\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\junk\\programs\\memoryVault\\personal_memory_app\\memory_mcp_server.py"
+      ],
+      "cwd": "C:\\junk\\programs\\memoryVault\\personal_memory_app"
+    }
+  }
+}`,
+      copilotCli: String.raw`{
+  "mcpServers": {
+    "personalMemory": {
+      "type": "local",
+      "command": "C:\\junk\\programs\\memoryVault\\personal_memory_app\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\junk\\programs\\memoryVault\\personal_memory_app\\memory_mcp_server.py"
+      ],
+      "env": {},
+      "tools": ["*"]
+    }
+  }
+}`,
+      codex: String.raw`[mcp_servers.personalMemory]
+command = "C:\\junk\\programs\\memoryVault\\personal_memory_app\\.venv\\Scripts\\python.exe"
+args = ["C:\\junk\\programs\\memoryVault\\personal_memory_app\\memory_mcp_server.py"]
+
+[mcp_servers.personalMemory.tools.memory_ping]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.get_taxonomy]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.list_memory_quick_views]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.list_memories]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.get_memory]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.search_memories]
+approval_mode = "approve"
+
+[mcp_servers.personalMemory.tools.get_memory_quick_view]
+approval_mode = "approve"`,
+      addPrompt: String.raw`Use personalMemory to add a memory:
+title: Follow up with Raj about the cloud appointment demo
+details: Ask whether he wants the next walkthrough to focus on deployment or UI.
+itemType: followUp
+lifeArea: work
+actionType: ask
+searchMode: actionNeeded
+status: open
+priority: high
+tags: cloud appointment, demo
+person: Raj
+project: memoryVault`,
+      searchPrompt: String.raw`Search personalMemory for:
+itemType:task status:open priority:high
+
+Then summarize the top 5 results and include memory IDs.`,
+      webSearches: String.raw`python xml
+itemType:task status:open
+lifeArea:work priority:high
+tag:finance
+entity:Raj
+reminderType:daily
+searchMode:actionNeeded
+itemType:quote
+lifeArea:legal
+status:delegated
+priority:urgent`,
+      taxonomyXml: String.raw`<taxonomy>
+    <itemTypes>
+        <itemType>note</itemType>
+        <itemType>task</itemType>
+        <itemType>quote</itemType>
+    </itemTypes>
+    <lifeAreas>
+        <lifeArea>personal</lifeArea>
+        <lifeArea>work</lifeArea>
+        <lifeArea>legal</lifeArea>
+    </lifeAreas>
+    <statuses>
+        <status>open</status>
+        <status>done</status>
+        <status>delegated</status>
+    </statuses>
+    <priorities>
+        <priority>medium</priority>
+        <priority>high</priority>
+        <priority>urgent</priority>
+    </priorities>
+</taxonomy>`,
+      taxonomySearches: String.raw`itemType:quote
+lifeArea:legal
+status:delegated
+priority:urgent
+searchMode:referenceOnly`,
+      skillCapturePrompt: String.raw`Use $personal-memory-mcp to remember this:
+deployment checklist needs a DNS rollback step.`,
+      skillRecallPrompt: String.raw`Use $personal-memory-mcp to search my memory for deployment checklist.
+Return memory IDs, status, priority, and the next action.`,
+      skillUpdatePrompt: String.raw`Use $personal-memory-mcp to make MEM-0002 easier to find later.
+Add tags for deployment, DNS, rollback, and checklist.
+Preserve any fields I did not mention.`,
+      skillReviewPrompt: String.raw`Use $personal-memory-mcp to run my weekly memory review.
+Show open tasks, waiting items, important memories, and today's reminders.
+Include memory IDs and concise next actions.`,
+      skillExport: String.raw`Compress-Archive `
+  + String.raw`-Path C:\Users\User\.codex\skills\personal-memory-mcp `
+  + String.raw`-DestinationPath C:\junk\programs\memoryVault\personal-memory-mcp-skill.zip `
+  + String.raw`-Force`,
+      skillImport: String.raw`New-Item -ItemType Directory -Path C:\Users\User\.codex\skills -Force
+Expand-Archive `
+  + String.raw`-Path .\personal-memory-mcp-skill.zip `
+  + String.raw`-DestinationPath C:\Users\User\.codex\skills `
+  + String.raw`-Force
+Get-ChildItem C:\Users\User\.codex\skills\personal-memory-mcp`,
+      appExport: String.raw`robocopy C:\junk\programs\memoryVault\personal_memory_app D:\memoryVaultDeploy\personal_memory_app /MIR /XD .venv __pycache__ .pytest_cache .playwright-cli /XF *.pyc`,
+      appImport: String.raw`cd D:\memoryVaultDeploy\personal_memory_app
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest tests\test_web_and_mcp.py -q`,
+      copilotPromptCopy: String.raw`Get-Content C:\Users\User\.codex\skills\personal-memory-mcp\references\copilot-cli-companion-prompt.md | Set-Clipboard`,
+      portableChecklist: String.raw`1. Copy personal_memory_app\ to the target machine.
+2. Keep data\memory_database.xml if you want to move existing memories.
+3. Recreate .venv and install requirements.txt on the target machine.
+4. Update all MCP config paths to the target machine's app folder.
+5. Copy the Codex skill folder if the target uses Codex.
+6. Use the Copilot companion prompt if the target uses Copilot.
+7. Run memory_ping from each host to confirm the datastore path.`
+    };
+
+    const tocItems = [
+      ["what", "What This System Does"],
+      ["capture", "Creating Good Memories"],
+      ["web", "Using The Web App"],
+      ["taxonomy", "Dynamic Taxonomy"],
+      ["mcp", "Using The MCP Server"],
+      ["skill", "Using The Skill"],
+      ["search", "Search Patterns"],
+      ["run", "Run And Configure"],
+      ["deploy", "Move To Another Machine"],
+      ["maintenance", "Maintenance"]
+    ];
+
+    const toolRows = [
+      ["memory_ping", "Checks that the server can start and reports the XML datastore path."],
+      ["get_taxonomy", "Returns every taxonomy group currently found in XML, including future unknown groups."],
+      ["list_memory_quick_views", "Lists quick view keys such as open-tasks, important, waiting, work, archived."],
+      ["list_memories", "Returns recently updated memories, with optional archived items."],
+      ["get_memory", "Fetches one memory by ID, for example MEM-0001."],
+      ["search_memories", "Searches by text plus filters such as itemType, lifeArea, status, priority, tag, and entity."],
+      ["get_memory_quick_view", "Returns the same curated views that the web app exposes."],
+      ["add_memory", "Creates a new memory and validates taxonomy-backed string fields against current XML."],
+      ["update_memory", "Updates an existing memory. Omitted fields stay unchanged; changed taxonomy fields are validated."],
+      ["mark_memory_done", "Marks an item done and records a completion date."],
+      ["archive_memory", "Archives an item and moves it into archived search mode without deleting content."]
+    ];
+
+    const taxonomyGroups = [
+      "itemTypes",
+      "lifeAreas",
+      "actionTypes",
+      "reminderTypes",
+      "searchModes",
+      "statuses",
+      "priorities"
+    ];
+
+    function CodeBlock({ label, code }) {
+      const [copied, setCopied] = React.useState(false);
+      const copy = async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          setCopied(true);
+          window.setTimeout(() => setCopied(false), 1300);
+        } catch (error) {
+          setCopied(false);
+        }
+      };
+      return h("div", { className: "code-block" },
+        h("div", { className: "code-head" },
+          h("span", null, label),
+          h("button", { className: "copy-button no-print", onClick: copy }, copied ? "Copied" : "Copy")
+        ),
+        h("pre", null, code)
+      );
+    }
+
+    function Section({ id, title, children }) {
+      return h("section", { id, className: "section" },
+        h("h2", null, title),
+        children
+      );
+    }
+
+    function Card({ title, children }) {
+      return h("div", { className: "card" },
+        h("h3", null, title),
+        children
+      );
+    }
+
+    function ToolTable() {
+      return h("div", { className: "table-wrap" },
+        h("table", null,
+          h("thead", null,
+            h("tr", null,
+              h("th", null, "MCP tool"),
+              h("th", null, "What to use it for")
+            )
+          ),
+          h("tbody", null,
+            toolRows.map(([name, description]) =>
+              h("tr", { key: name },
+                h("td", null, h("code", null, name)),
+                h("td", null, description)
+              )
+            )
+          )
+        )
+      );
+    }
+
+    function Guide() {
+      return h("div", { className: "page" },
+        h("header", { className: "hero" },
+          h("div", { className: "hero-inner" },
+            h("p", { className: "eyebrow" }, "Personal Memory App"),
+            h("h1", null, "User Guide for the Web App, MCP Server, and Skill"),
+            h("p", { className: "subtitle" },
+              "Use the web app when you want a visual review surface. Use the MCP server when you want Codex, VS Code Copilot, or Copilot CLI to save and retrieve memories while you work. Use the Codex skill to make those interactions consistent, cautious, and repeatable."
+            ),
+            h("div", { className: "hero-meta" },
+              h("span", { className: "pill" }, "App folder: ", h("code", null, "personal_memory_app\\")),
+              h("span", { className: "pill" }, "Datastore: ", h("code", null, "data\\memory_database.xml")),
+              h("span", { className: "pill" }, "Taxonomy: XML source of truth"),
+              h("span", { className: "pill" }, "MCP transport: stdio"),
+              h("span", { className: "pill" }, "Skill: ", h("code", null, "$personal-memory-mcp")),
+              h("span", { className: "pill" }, "Print-ready guide")
+            )
+          )
+        ),
+        h("div", { className: "layout" },
+          h("aside", { className: "toc no-print" },
+            h("p", { className: "toc-title" }, "Contents"),
+            tocItems.map(([id, label]) => h("a", { key: id, href: "#" + id }, label)),
+            h("button", { className: "print-button", onClick: () => window.print() }, "Print or Save PDF")
+          ),
+          h("main", { className: "content" },
+            h(Section, { id: "what", title: "What This System Does" },
+              h("p", { className: "lead" },
+                "The system is a lightweight personal memory store. A memory can be a note, task, reminder, decision, fact, idea, follow-up, thing to tell someone, or archive-only record."
+              ),
+              h("div", { className: "grid three" },
+                h(Card, { title: "One datastore" },
+                  h("p", null, "The web app and MCP server both read and write ", h("code", null, "data\\memory_database.xml"), ". Anything saved through one surface is visible through the other.")
+                ),
+                h(Card, { title: "Two access paths" },
+                  h("p", null, "The web app is best for browsing, editing, and quick review. MCP is best for capture and retrieval from an AI coding session.")
+                ),
+                h(Card, { title: "XML taxonomy" },
+                  h("p", null, "Dropdown values and MCP validation come from the taxonomy section in XML, so new values can be added without code changes.")
+                )
+              ),
+              h("div", { className: "callout" },
+                h("strong", null, "Rule of thumb: "),
+                "Use the web app for weekly cleanup. Use MCP for in-the-moment capture while details are fresh."
+              )
+            ),
+
+            h(Section, { id: "capture", title: "Creating Good Memories" },
+              h("h3", null, "Minimum required information"),
+              h("p", null, "The minimum required field is ", h("strong", null, "Title"), ". The web form marks Title as required, and the MCP ", h("code", null, "add_memory"), " tool validates that title is present."),
+              h("p", null, "If you provide only a title, the app still creates a usable memory using the first/default values from the current XML taxonomy. In the bundled XML those start as ", h("code", null, "itemType=note"), ", ", h("code", null, "lifeArea=personal"), ", ", h("code", null, "actionType=none"), ", ", h("code", null, "reminderType=none"), ", ", h("code", null, "searchMode=referenceOnly"), ", ", h("code", null, "status=open"), ", and ", h("code", null, "priority=medium"), "."),
+              h("h3", null, "Minimum useful information"),
+              h("p", null, "To get the most value later, capture enough structure for search and quick views. A strong minimum is title, details, item type, life area, tags, and one entity such as person, project, or topic."),
+              h("div", { className: "grid" },
+                h(Card, { title: "For a task" },
+                  h("ul", null,
+                    h("li", null, "Use ", h("code", null, "itemType=task"), " or ", h("code", null, "followUp"), "."),
+                    h("li", null, "Set ", h("code", null, "searchMode=actionNeeded"), " and ", h("code", null, "status=open"), "."),
+                    h("li", null, "Add ", h("code", null, "actionType"), ", priority, due date, and project/person if known.")
+                  )
+                ),
+                h(Card, { title: "For a reminder" },
+                  h("ul", null,
+                    h("li", null, "Use ", h("code", null, "itemType=reminder"), " or a task with reminder details."),
+                    h("li", null, "Set ", h("code", null, "reminderType"), " and ", h("code", null, "reminder_datetime"), "."),
+                    h("li", null, "Use recurrence for daily, weekly, monthly, yearly, or custom patterns.")
+                  )
+                ),
+                h(Card, { title: "For knowledge" },
+                  h("ul", null,
+                    h("li", null, "Use ", h("code", null, "itemType=fact"), ", ", h("code", null, "decision"), ", ", h("code", null, "idea"), ", or ", h("code", null, "note"), "."),
+                    h("li", null, "Use ", h("code", null, "searchMode=referenceOnly"), " unless it needs action."),
+                    h("li", null, "Put source or context in ", h("code", null, "source_context"), ".")
+                  )
+                ),
+                h(Card, { title: "For people" },
+                  h("ul", null,
+                    h("li", null, "Use the person field for people you may ask, tell, call, or email."),
+                    h("li", null, "Use ", h("code", null, "itemType=messageToTell"), " for things to tell someone later."),
+                    h("li", null, "Use entity search later, for example ", h("code", null, "entity:Raj"), ".")
+                  )
+                )
+              ),
+              h("div", { className: "callout warning" },
+                h("strong", null, "Avoid title-only capture for important items. "),
+                "A title is enough to save, but details, tags, and entities are what make the memory easy to recover months later."
+              )
+            ),
+
+            h(Section, { id: "web", title: "Using The Web App" },
+              h("p", { className: "lead" }, "The web app is the easiest way to scan, edit, and clean up memories."),
+              h("ol", { className: "step-list" },
+                h("li", null, h("strong", null, "Search or review recent memories."), " Open the home page to see recent memories. Type a plain keyword or a filter query into search."),
+                h("li", null, h("strong", null, "Add a memory."), " Use Add Memory. Fill Title at minimum. Add details, type, life area, tags, status, dates, reminders, and linked entities when useful."),
+                h("li", null, h("strong", null, "View a memory."), " Open a memory to see its full details, dates, linked entities, and history."),
+                h("li", null, h("strong", null, "Edit a memory."), " Use Edit Memory when a record needs better tags, a new due date, a clearer title, or a corrected status."),
+                h("li", null, h("strong", null, "Mark done or archive."), " Mark done for completed work. Archive when the memory should leave active views but remain searchable."),
+                h("li", null, h("strong", null, "Use quick views."), " Quick views surface open tasks, reminders, important items, waiting items, ideas, decisions, facts, work items, and archived items.")
+              ),
+              h("h3", null, "Dynamic dropdowns and validation"),
+              h("p", null, "Add/Edit dropdowns for item type, life area, action type, reminder type, search mode, status, and priority are loaded from ", h("code", null, "data\\memory_database.xml"), ". If a submitted value is not in the current XML taxonomy, the form returns a friendly error with allowed values."),
+              h("p", null, "Stored memories with old or removed taxonomy values still display and remain searchable. The edit form shows the current stored value even if it is no longer present in XML."),
+              h("p", null, "Open ", h("code", null, "/taxonomy"), " in the web app to inspect the taxonomy currently loaded from XML."),
+              h("h3", null, "Rewarding web habits"),
+              h("ul", null,
+                h("li", null, "Do a short weekly pass through Open Tasks, Waiting Items, Important Memories, and Archived Items."),
+                h("li", null, "Promote vague notes into tasks when they need action."),
+                h("li", null, "Archive aggressively once active value is gone. Archiving preserves history without cluttering active views."),
+                h("li", null, "Use consistent tags. Prefer ", h("code", null, "cloud-appointment"), " or ", h("code", null, "cloud appointment"), " consistently instead of alternating.")
+              )
+            ),
+
+            h(Section, { id: "taxonomy", title: "Dynamic Taxonomy" },
+              h("p", { className: "lead" }, "The XML datastore taxonomy is the source of truth for the web app and MCP server. Expanding existing taxonomy groups in XML makes those values available without code changes."),
+              h("h3", null, "Where to edit"),
+              h("p", null, "Open ", h("code", null, "data\\memory_database.xml"), " and edit values inside the existing ", h("code", null, "<taxonomy>"), " section. Restart or refresh the web app or MCP host if it has already cached tool metadata."),
+              h(CodeBlock, { label: "Example taxonomy additions", code: snippets.taxonomyXml }),
+              h("h3", null, "Supported dynamic groups"),
+              h("p", null, "These groups are first-class fields in the app:"),
+              h("ul", null,
+                taxonomyGroups.map((group) => h("li", { key: group }, h("code", null, group)))
+              ),
+              h("div", { className: "grid" },
+                h(Card, { title: "What changes immediately" },
+                  h("p", null, "New values appear in Add/Edit dropdowns, validate in web and MCP writes, render in badges and detail pages, and work in filter searches.")
+                ),
+                h(Card, { title: "What is preserved" },
+                  h("p", null, "Memory item saves do not delete, reorder, or regenerate taxonomy. Unknown future groups stay in XML and are returned by ", h("code", null, "get_taxonomy"), ".")
+                ),
+                h(Card, { title: "Cache behavior" },
+                  h("p", null, "Taxonomy is cached by XML file modified time and size. When the XML file changes, the next taxonomy read reparses it automatically.")
+                ),
+                h(Card, { title: "Value style" },
+                  h("p", null, "Use stable machine-readable strings such as ", h("code", null, "legal"), ", ", h("code", null, "delegated"), ", ", h("code", null, "urgent"), ", or ", h("code", null, "referenceOnly"), ".")
+                )
+              ),
+              h("h3", null, "Search examples for new values"),
+              h(CodeBlock, { label: "Dynamic taxonomy filters", code: snippets.taxonomySearches }),
+              h("div", { className: "callout warning" },
+                h("strong", null, "Future groups are read-only metadata for now. "),
+                "If you add a brand-new group to XML, ", h("code", null, "get_taxonomy"), " and ", h("code", null, "/taxonomy"), " expose it, but the app will not turn it into a memory item field without a separate custom metadata design."
+              )
+            ),
+
+            h(Section, { id: "mcp", title: "Using The MCP Server" },
+              h("p", { className: "lead" },
+                "The MCP server is a stdio child process. Codex or Copilot starts it when needed. You normally do not leave it running in a terminal."
+              ),
+              h(ToolTable, null),
+              h("h3", null, "Useful AI prompts"),
+              h(CodeBlock, { label: "Capture a structured memory", code: snippets.addPrompt }),
+              h(CodeBlock, { label: "Search from an AI session", code: snippets.searchPrompt }),
+              h("div", { className: "callout danger" },
+                h("strong", null, "Be deliberate with write tools. "),
+                "Adding, updating, marking done, and archiving change your real XML datastore when the configured server points at the normal app folder."
+              ),
+              h("h3", null, "Tips for MCP usage"),
+              h("ul", null,
+                h("li", null, "Ask the assistant to include memory IDs in search results before you update or archive anything."),
+                h("li", null, "When adding a memory through MCP, give field names explicitly. That reduces guessing."),
+                h("li", null, "Use ", h("code", null, "get_taxonomy"), " if you forget valid values or want to inspect future XML taxonomy groups."),
+                h("li", null, "Taxonomy-backed MCP fields are plain strings, not hardcoded enums. The server validates values against current XML at runtime."),
+                h("li", null, "Invalid taxonomy values return a structured ", h("code", null, "invalid_taxonomy_value"), " error with the invalid field and allowed values."),
+                h("li", null, "Use ", h("code", null, "memory_ping"), " after configuration to confirm the server is looking at the intended XML file.")
+              ),
+              h("div", { className: "callout" },
+                "Older clients can still call compatibility aliases such as ", h("code", null, "get_memory_taxonomy"), " and ", h("code", null, "list_recent_memories"), ", but new integrations should prefer ", h("code", null, "get_taxonomy"), " and ", h("code", null, "list_memories"), "."
+              )
+            ),
+
+            h(Section, { id: "skill", title: "Using The Personal Memory Skill" },
+              h("p", { className: "lead" },
+                "The skill is the behavior layer that teaches Codex how to use the MCP tools safely. It does not store data by itself. It routes requests to the local ", h("code", null, "personalMemory"), " MCP server, which writes to the same XML datastore as the web app."
+              ),
+              h("div", { className: "grid" },
+                h(Card, { title: "Where it lives" },
+                  h("p", null, "Installed skill folder: ", h("code", null, codexSkillPath), ". The main instructions are in ", h("code", null, "SKILL.md"), ", with supporting playbooks under ", h("code", null, "references\\"), ".")
+                ),
+                h(Card, { title: "What it adds" },
+                  h("p", null, "It adds duplicate checks, taxonomy caution, memory-backed answer formatting, update safety, and clear write summaries.")
+                ),
+                h(Card, { title: "What it depends on" },
+                  h("p", null, "It expects the MCP server named ", h("code", null, "personalMemory"), " to be configured and reachable. Use ", h("code", null, "memory_ping"), " when diagnosing setup.")
+                ),
+                h(Card, { title: "What it is not" },
+                  h("p", null, "It is not a replacement for the web app or MCP server. It is a Codex instruction package. Copilot needs a companion prompt instead of the Codex skill folder.")
+                )
+              ),
+              h("h3", null, "How to invoke it in Codex"),
+              h("p", null, "Use the explicit skill handle when you want predictable memory behavior: ", h("code", null, "$personal-memory-mcp"), ". Natural phrases such as ", h("code", null, "remember this"), ", ", h("code", null, "search my memory"), ", ", h("code", null, "mark this done"), ", and ", h("code", null, "archive this"), " should also trigger the same workflow when the skill is installed."),
+              h(CodeBlock, { label: "Capture through the skill", code: snippets.skillCapturePrompt }),
+              h(CodeBlock, { label: "Recall through the skill", code: snippets.skillRecallPrompt }),
+              h(CodeBlock, { label: "Update through the skill", code: snippets.skillUpdatePrompt }),
+              h(CodeBlock, { label: "Review through the skill", code: snippets.skillReviewPrompt }),
+              h("h3", null, "Skill workflows"),
+              h("div", { className: "grid" },
+                h(Card, { title: "Capture" },
+                  h("p", null, "For remember/save/store requests, the skill extracts title, details, tags, entities, and likely taxonomy fields. It searches once for likely duplicates unless you say ", h("code", null, "quick capture"), " or ", h("code", null, "just save it"), ".")
+                ),
+                h(Card, { title: "Recall" },
+                  h("p", null, "For questions like ", h("code", null, "what do I know about..."), ", it uses targeted search and cites memory IDs. It distinguishes retrieved memory facts from inference.")
+                ),
+                h(Card, { title: "Enrich" },
+                  h("p", null, "For updates, tag cleanup, or better searchability, it fetches the existing memory first when needed and preserves fields you did not explicitly change.")
+                ),
+                h(Card, { title: "Finish and archive" },
+                  h("p", null, "For done/archive requests, it prefers exact IDs. If the ID is missing or ambiguous, it searches and asks you to choose instead of changing the wrong memory.")
+                )
+              ),
+              h("h3", null, "Field mapping rules"),
+              h("ul", null,
+                h("li", null, "Use short, specific titles and details that explain why the memory matters."),
+                h("li", null, "Use stable tags and search hints for future retrieval."),
+                h("li", null, "Use linked entity fields for ", h("code", null, "person"), ", ", h("code", null, "project"), ", ", h("code", null, "topic"), ", ", h("code", null, "place"), ", ", h("code", null, "organization"), ", and ", h("code", null, "event"), "."),
+                h("li", null, "Use dates as ", h("code", null, "YYYY-MM-DD"), " and reminder datetimes as ", h("code", null, "YYYY-MM-DDTHH:MM"), " when exact dates are known."),
+                h("li", null, "Do not invent taxonomy values. The skill calls ", h("code", null, "get_taxonomy"), " when values are uncertain or when the server reports ", h("code", null, "invalid_taxonomy_value"), ".")
+              ),
+              h("h3", null, "Codex vs Copilot"),
+              h("p", null, "Codex can use the actual skill folder. Copilot does not natively import this Codex skill package, so give Copilot two things instead: the same MCP server configuration and the companion prompt at ", h("code", null, skillCompanionPrompt), "."),
+              h(CodeBlock, { label: "Copy Copilot companion prompt to clipboard", code: snippets.copilotPromptCopy }),
+              h("div", { className: "callout warning" },
+                h("strong", null, "Important distinction: "),
+                "The skill is portable as instructions, but the memory data is portable through ", h("code", null, "personal_memory_app\\data\\memory_database.xml"), ". Copying the skill alone does not copy your memories."
+              )
+            ),
+
+            h(Section, { id: "search", title: "Search Patterns" },
+              h("p", { className: "lead" }, "Search accepts plain keywords and filter-style queries. Filters can be typed in the web app or passed through MCP search."),
+              h(CodeBlock, { label: "Search examples", code: snippets.webSearches }),
+              h("div", { className: "grid" },
+                h(Card, { title: "Text search" },
+                  h("p", null, "Searches title, details, tags, hints, entities, dates, status fields, source context, notes, and generated keywords.")
+                ),
+                h(Card, { title: "Filter search" },
+                  h("p", null, "Use fields such as ", h("code", null, "itemType"), ", ", h("code", null, "type"), ", ", h("code", null, "status"), ", ", h("code", null, "lifeArea"), ", ", h("code", null, "area"), ", ", h("code", null, "priority"), ", ", h("code", null, "tag"), ", and ", h("code", null, "entity"), ".")
+                ),
+                h(Card, { title: "Dynamic values" },
+                  h("p", null, "Filter values come from the item data, not a hardcoded list. If XML adds ", h("code", null, "lifeArea=legal"), " or ", h("code", null, "itemType=quote"), ", searches such as ", h("code", null, "lifeArea:legal"), " and ", h("code", null, "itemType:quote"), " work.")
+                ),
+                h(Card, { title: "Indexed fields" },
+                  h("p", null, "Search checks title, details, tags, search hints, search index keywords, linked entities, taxonomy fields, statuses, priorities, and dates.")
+                )
+              ),
+              h("h3", null, "High-value queries"),
+              h("ul", null,
+                h("li", null, h("code", null, "itemType:task status:open"), " for active work."),
+                h("li", null, h("code", null, "searchMode:waiting"), " for blocked or delegated items."),
+                h("li", null, h("code", null, "tag:finance"), " for a topic area."),
+                h("li", null, h("code", null, "entity:Raj"), " for everything connected to a person."),
+                h("li", null, h("code", null, "priority:critical status:open"), " for urgent work.")
+              )
+            ),
+
+            h(Section, { id: "run", title: "Run And Configure On Windows" },
+              h("p", { className: "lead" }, "These steps assume the app lives at ", h("code", null, appPath), ". Run commands from PowerShell."),
+              h("h3", null, "Run the web app"),
+              h("ol", { className: "step-list" },
+                h("li", null, "Open PowerShell."),
+                h("li", null, "Create and activate a virtual environment, install dependencies, and run Uvicorn."),
+                h("li", null, "Open ", h("code", null, "http://127.0.0.1:8000"), " in your browser."),
+                h("li", null, "Open ", h("code", null, "http://127.0.0.1:8000/taxonomy"), " when you want to confirm what taxonomy the app currently reads from XML.")
+              ),
+              h(CodeBlock, { label: "PowerShell", code: snippets.webSetup }),
+              h("h3", null, "Run tests"),
+              h("p", null, "Use this after changes to confirm both the web app and MCP integration still work."),
+              h(CodeBlock, { label: "PowerShell", code: snippets.tests }),
+              h("h3", null, "Understand how MCP starts"),
+              h("p", null, "The MCP script path is ", h("code", null, scriptPath), ". It uses stdio, so direct execution appears to wait silently for protocol messages. That is normal."),
+              h(CodeBlock, { label: "Manual smoke command", code: snippets.mcpManualCheck }),
+              h("div", { className: "callout warning" },
+                "For day-to-day use, configure Codex or Copilot to launch the script. Do not run a separate persistent MCP web server."
+              ),
+              h("h3", null, "Configure VS Code Copilot"),
+              h("ol", { className: "step-list" },
+                h("li", null, "Open VS Code."),
+                h("li", null, "Run Command Palette: ", h("code", null, "MCP: Open User Configuration"), ". Use workspace configuration instead only if you want this server tied to one repo."),
+                h("li", null, "Paste or merge the JSON below into the opened ", h("code", null, "mcp.json"), "."),
+                h("li", null, "Start or restart the server from VS Code's MCP controls."),
+                h("li", null, "Open Copilot Chat in Agent mode and ask it to use ", h("code", null, "personalMemory"), ".")
+              ),
+              h(CodeBlock, { label: "VS Code mcp.json", code: snippets.vscodeMcp }),
+              h("h3", null, "Configure GitHub Copilot CLI"),
+              h("ol", { className: "step-list" },
+                h("li", null, "Create the folder ", h("code", null, String.raw`C:\Users\User\.copilot`), " if it does not exist."),
+                h("li", null, "Edit ", h("code", null, copilotCliConfigPath), "."),
+                h("li", null, "Paste or merge the JSON below."),
+                h("li", null, "Start Copilot CLI and run ", h("code", null, "/mcp show"), " or ask it to call ", h("code", null, "memory_ping"), ".")
+              ),
+              h(CodeBlock, { label: "Copilot CLI mcp-config.json", code: snippets.copilotCli }),
+              h("h3", null, "Configure Codex"),
+              h("ol", { className: "step-list" },
+                h("li", null, "Open ", h("code", null, codexConfigPath), "."),
+                h("li", null, "Append the TOML below."),
+                h("li", null, "Restart Codex so it reloads MCP server definitions."),
+                h("li", null, "Ask Codex to call ", h("code", null, "personalMemory.memory_ping"), " or to search recent memories.")
+              ),
+              h(CodeBlock, { label: "Codex config.toml", code: snippets.codex }),
+              h("div", { className: "callout" },
+                h("strong", null, "Why use the virtual environment Python path? "),
+                "It guarantees the host process uses the dependencies installed for this app, including the MCP Python SDK. If you use global Python instead, replace the command path with ", h("code", null, "python"), " only after installing ", h("code", null, "requirements.txt"), " globally."
+              )
+            ),
+
+            h(Section, { id: "deploy", title: "Move To Another Windows Machine" },
+              h("p", { className: "lead" },
+                "A portable setup has three separate pieces: the web app folder, the MCP host configuration, and the Codex skill or Copilot companion instructions. Move all three when you want the same experience on another Windows machine."
+              ),
+              h("h3", null, "Portable checklist"),
+              h(CodeBlock, { label: "Deployment checklist", code: snippets.portableChecklist }),
+              h("h3", null, "Export the web app"),
+              h("p", null, "Copy ", h("code", null, "personal_memory_app\\"), " to the target machine. Include ", h("code", null, "data\\memory_database.xml"), " if you want existing memories. Exclude generated folders such as ", h("code", null, ".venv"), ", ", h("code", null, "__pycache__"), ", ", h("code", null, ".pytest_cache"), ", and browser test artifacts."),
+              h(CodeBlock, { label: "PowerShell export example", code: snippets.appExport }),
+              h("h3", null, "Import and run the web app on the target"),
+              h("p", null, "On the target machine, recreate the virtual environment instead of copying the old one. Then run the tests and start Uvicorn."),
+              h(CodeBlock, { label: "PowerShell import example", code: snippets.appImport }),
+              h("div", { className: "callout" },
+                h("strong", null, "Fresh machine option: "),
+                "If you want a new empty memory store, copy the app without ", h("code", null, "data\\memory_database.xml"), ". The storage service recreates the XML file on startup."
+              ),
+              h("h3", null, "Deploy the MCP server on the target"),
+              h("ol", { className: "step-list" },
+                h("li", null, "Install the app dependencies in the target machine's virtual environment."),
+                h("li", null, "Update every absolute path in MCP configs to the target machine's app folder and Python executable."),
+                h("li", null, "Use the same server name, ", h("code", null, "personalMemory"), ", so the skill and prompts keep working."),
+                h("li", null, "Run ", h("code", null, "memory_ping"), " from each host to verify the datastore path before writing memories.")
+              ),
+              h("p", null, "For VS Code Copilot on the target, use the same JSON shape but replace paths if the target folder differs:"),
+              h(CodeBlock, { label: "VS Code mcp.json shape", code: snippets.vscodeMcp }),
+              h("p", null, "For Copilot CLI on the target, create or update ", h("code", null, "%USERPROFILE%\\.copilot\\mcp-config.json"), ":"),
+              h(CodeBlock, { label: "Copilot CLI MCP shape", code: snippets.copilotCli }),
+              h("p", null, "For Codex on the target, create or update ", h("code", null, "%USERPROFILE%\\.codex\\config.toml"), ":"),
+              h(CodeBlock, { label: "Codex MCP config shape", code: snippets.codex }),
+              h("h3", null, "Export the Codex skill"),
+              h("p", null, "The Codex skill is just a folder. Export ", h("code", null, codexSkillPath), " as a zip, then copy the zip to the target machine."),
+              h(CodeBlock, { label: "PowerShell skill export", code: snippets.skillExport }),
+              h("h3", null, "Import the Codex skill on the target"),
+              h("p", null, "Expand the skill into the target user's ", h("code", null, "%USERPROFILE%\\.codex\\skills"), " directory. The final folder should be ", h("code", null, "%USERPROFILE%\\.codex\\skills\\personal-memory-mcp\\SKILL.md"), ". Restart Codex after import."),
+              h(CodeBlock, { label: "PowerShell skill import", code: snippets.skillImport }),
+              h("div", { className: "callout warning" },
+                h("strong", null, "Codex deployment requires both pieces. "),
+                "The skill tells Codex how to behave. The ", h("code", null, "mcp_servers.personalMemory"), " config tells Codex how to reach the actual memory tools."
+              ),
+              h("h3", null, "Deploy equivalent behavior to Copilot"),
+              h("p", null, "Copilot does not use the Codex skill folder directly. To get similar behavior, deploy the MCP server config and paste the companion prompt from ", h("code", null, skillCompanionPrompt), " into Copilot CLI, VS Code Copilot Chat, or your preferred Copilot custom-instructions location."),
+              h(CodeBlock, { label: "Copy companion prompt on a machine with the skill installed", code: snippets.copilotPromptCopy }),
+              h("ul", null,
+                h("li", null, "For VS Code Copilot: configure ", h("code", null, "mcp.json"), ", then use the companion prompt in Agent mode when you want memory-aware behavior."),
+                h("li", null, "For Copilot CLI: configure ", h("code", null, "mcp-config.json"), ", then paste the companion prompt at the start of the session or keep it as a reusable prompt file."),
+                h("li", null, "For another AI client: configure the MCP server if the client supports stdio MCP, then reuse the companion prompt as plain instructions.")
+              ),
+              h("h3", null, "Data ownership and safety"),
+              h("ul", null,
+                h("li", null, "If two machines use separate XML files, their memories diverge."),
+                h("li", null, "If you copy the XML file between machines, copy it while the app and MCP hosts are stopped."),
+                h("li", null, "If you point multiple hosts at a shared synced folder, avoid simultaneous writes. The XML save is atomic per local write, but the app is not a multi-user database."),
+                h("li", null, "Back up ", h("code", null, "data\\memory_database.xml"), " before bulk moves, taxonomy edits, or sync experiments.")
+              )
+            ),
+
+            h(Section, { id: "maintenance", title: "Maintenance" },
+              h("div", { className: "grid" },
+                h(Card, { title: "Back up the datastore" },
+                  h("p", null, "Back up ", h("code", null, "data\\memory_database.xml"), ". It is the source of truth for both the web app and MCP server.")
+                ),
+                h(Card, { title: "Expand taxonomy in XML" },
+                  h("p", null, "Add new values inside existing taxonomy groups such as ", h("code", null, "lifeAreas"), ", ", h("code", null, "statuses"), ", or ", h("code", null, "priorities"), ". Keep values stable and machine-readable.")
+                ),
+                h(Card, { title: "Reset tool discovery" },
+                  h("p", null, "If you add or rename MCP tools, restart the host. In VS Code, use ", h("code", null, "MCP: Reset Cached Tools"), " if the old tool list sticks.")
+                ),
+                h(Card, { title: "Watch for duplicate capture" },
+                  h("p", null, "Before adding a new memory through MCP, search for related items. Updating an existing memory is often better than creating a duplicate.")
+                ),
+                h(Card, { title: "Use history as confidence" },
+                  h("p", null, "Each save appends a history entry. If a memory has been edited several times, trust the latest fields but keep the record instead of starting over.")
+                )
+              ),
+              h("h3", null, "Suggested weekly review"),
+              h("ol", null,
+                h("li", null, "Open the web app."),
+                h("li", null, "Check ", h("code", null, "/taxonomy"), " after XML taxonomy edits."),
+                h("li", null, "Review Open Tasks, Waiting Items, Important Memories, and Today's Reminders."),
+                h("li", null, "Mark completed items done."),
+                h("li", null, "Archive inactive items."),
+                h("li", null, "Improve weak memories by adding tags, entities, and clearer details.")
+              )
+            ),
+
+            h("p", { className: "footer" },
+              "Generated for ", h("code", null, "personal_memory_app\\"), ". Use the browser print dialog to save this guide as PDF."
+            )
+          )
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(h(Guide));
+  </script>
+</body>
+</html>

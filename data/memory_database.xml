@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<memoryDatabase version="1.1" owner="Neil">
+    <taxonomy>
+        <itemTypes>
+            <itemType>note</itemType>
+            <itemType>task</itemType>
+            <itemType>reminder</itemType>
+            <itemType>idea</itemType>
+            <itemType>decision</itemType>
+            <itemType>fact</itemType>
+            <itemType>followUp</itemType>
+            <itemType>messageToTell</itemType>
+            <itemType>archiveOnly</itemType>
+        </itemTypes>
+        <lifeAreas>
+            <lifeArea>personal</lifeArea>
+            <lifeArea>family</lifeArea>
+            <lifeArea>work</lifeArea>
+            <lifeArea>school</lifeArea>
+            <lifeArea>finance</lifeArea>
+            <lifeArea>health</lifeArea>
+            <lifeArea>spiritual</lifeArea>
+            <lifeArea>travel</lifeArea>
+            <lifeArea>home</lifeArea>
+            <lifeArea>business</lifeArea>
+            <lifeArea>learning</lifeArea>
+        </lifeAreas>
+        <actionTypes>
+            <actionType>none</actionType>
+            <actionType>do</actionType>
+            <actionType>call</actionType>
+            <actionType>email</actionType>
+            <actionType>ask</actionType>
+            <actionType>tell</actionType>
+            <actionType>buy</actionType>
+            <actionType>research</actionType>
+            <actionType>review</actionType>
+            <actionType>decide</actionType>
+            <actionType>schedule</actionType>
+            <actionType>followUp</actionType>
+        </actionTypes>
+        <reminderTypes>
+            <reminderType>none</reminderType>
+            <reminderType>oneTime</reminderType>
+            <reminderType>daily</reminderType>
+            <reminderType>weekly</reminderType>
+            <reminderType>monthly</reminderType>
+            <reminderType>yearly</reminderType>
+            <reminderType>custom</reminderType>
+        </reminderTypes>
+        <searchModes>
+            <searchMode>actionNeeded</searchMode>
+            <searchMode>reminder</searchMode>
+            <searchMode>referenceOnly</searchMode>
+            <searchMode>archived</searchMode>
+            <searchMode>waiting</searchMode>
+            <searchMode>someday</searchMode>
+            <searchMode>important</searchMode>
+        </searchModes>
+        <statuses>
+            <status>open</status>
+            <status>done</status>
+            <status>waiting</status>
+            <status>archived</status>
+            <status>someday</status>
+        </statuses>
+        <priorities>
+            <priority>low</priority>
+            <priority>medium</priority>
+            <priority>high</priority>
+            <priority>critical</priority>
+        </priorities>
+    </taxonomy>
+    <memoryItems>
+        <memoryItem id="MEM-0001" itemType="note" lifeArea="personal" actionType="none" reminderType="none" searchMode="referenceOnly" status="open" priority="medium">
+            <searchIndex>
+                <type>note</type>
+                <lifeArea>personal</lifeArea>
+                <actionType>none</actionType>
+                <reminderType>none</reminderType>
+                <searchMode>referenceOnly</searchMode>
+                <status>open</status>
+                <priority>medium</priority>
+                <createdDate>2026-04-30</createdDate>
+                <updatedDate>2026-04-30</updatedDate>
+                <dueDate />
+                <reminderDate />
+                <completedDate />
+                <archivedDate />
+                <keywords>MEM-0001 my first memory note personal none none referenceOnly open medium 2026-04-30 2026-04-30</keywords>
+            </searchIndex>
+            <title>my first memory</title>
+            <details />
+            <tags />
+            <linkedEntities />
+            <dates>
+                <created>2026-04-30</created>
+                <updated>2026-04-30</updated>
+                <due />
+                <reminder />
+                <completed />
+                <archived />
+            </dates>
+            <reminderDetails>
+                <recurrence />
+            </reminderDetails>
+            <searchHints />
+            <extraContext>
+                <source />
+                <notes />
+            </extraContext>
+            <history>
+                <entry dateTime="2026-04-30T16:39:21">Initial item created.</entry>
+            </history>
+        </memoryItem>
+        <memoryItem id="MEM-0002" itemType="task" lifeArea="work" actionType="do" reminderType="none" searchMode="actionNeeded" status="open" priority="medium">
+            <searchIndex>
+                <type>task</type>
+                <lifeArea>work</lifeArea>
+                <actionType>do</actionType>
+                <reminderType>none</reminderType>
+                <searchMode>actionNeeded</searchMode>
+                <status>open</status>
+                <priority>medium</priority>
+                <createdDate>2026-04-30</createdDate>
+                <updatedDate>2026-04-30</updatedDate>
+                <dueDate />
+                <reminderDate />
+                <completedDate />
+                <archivedDate />
+                <keywords>MEM-0002 Add DNS rollback step to deployment checklist Deployment checklist needs a DNS rollback step. task work do none actionNeeded open medium 2026-04-30 2026-04-30 codex personal-memory-mcp deployment checklist dns rollback deployment checklist DNS rollback rollback plan DNS rollback topic</keywords>
+            </searchIndex>
+            <title>Add DNS rollback step to deployment checklist</title>
+            <details>Deployment checklist needs a DNS rollback step.</details>
+            <tags>
+                <tag>deployment</tag>
+                <tag>checklist</tag>
+                <tag>dns</tag>
+                <tag>rollback</tag>
+            </tags>
+            <linkedEntities>
+                <entity type="topic">DNS rollback</entity>
+            </linkedEntities>
+            <dates>
+                <created>2026-04-30</created>
+                <updated>2026-04-30</updated>
+                <due />
+                <reminder />
+                <completed />
+                <archived />
+            </dates>
+            <reminderDetails>
+                <recurrence />
+            </reminderDetails>
+            <searchHints>
+                <hint>deployment checklist</hint>
+                <hint>DNS rollback</hint>
+                <hint>rollback plan</hint>
+            </searchHints>
+            <extraContext>
+                <source>codex personal-memory-mcp</source>
+                <notes />
+            </extraContext>
+            <history>
+                <entry dateTime="2026-04-30T18:03:23">Initial item created.</entry>
+            </history>
+        </memoryItem>
+    </memoryItems>
+</memoryDatabase>

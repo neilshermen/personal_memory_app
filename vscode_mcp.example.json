@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "personalMemory": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "C:\\junk\\programs\\memoryVault\\personal_memory_app\\memory_mcp_server.py"
+      ],
+      "cwd": "C:\\junk\\programs\\memoryVault\\personal_memory_app"
+    }
+  }
+}

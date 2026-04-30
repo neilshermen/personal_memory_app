@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="shell content-band">
+    <div class="page-title-row">
+        <div>
+            <p class="eyebrow">Quick View</p>
+            <h1>{{ view_title }}</h1>
+        </div>
+        <a class="button" href="{{ request.url_for('add_memory_form') }}">Add Memory</a>
+    </div>
+
+    <div class="chip-row compact" aria-label="Quick views">
+        {% for key, label in quick_views.items() %}
+        <a class="chip {% if key == view_key %}active{% endif %}" href="{{ request.url_for('quick_view', view_key=key) }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="section-heading">
+        <h2>{{ results|length }} item{% if results|length != 1 %}s{% endif %}</h2>
+    </div>
+    {% include "search_results.html" %}
+</section>
+{% endblock %}

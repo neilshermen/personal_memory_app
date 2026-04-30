@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="shell detail-page">
+    <div class="detail-header">
+        <div>
+            <p class="eyebrow">{{ item.id }}</p>
+            <h1>{{ item.title or "Untitled Memory" }}</h1>
+            <div class="card-topline">
+                <span class="badge type">{{ item.item_type|humanize }}</span>
+                <span class="badge area">{{ item.life_area|humanize }}</span>
+                <span class="badge status status-{{ item.status|css_token }}">{{ item.status|humanize }}</span>
+                <span class="badge priority priority-{{ item.priority|css_token }}">{{ item.priority|humanize }}</span>
+            </div>
+        </div>
+        <div class="detail-actions">
+            <a class="button secondary" href="{{ request.url_for('edit_memory_form', memory_id=item.id) }}">Edit</a>
+            {% if not item.is_done and not item.is_archived %}
+            <form action="{{ request.url_for('mark_done', memory_id=item.id) }}" method="post">
+                <button type="submit">Mark Done</button>
+            </form>
+            {% endif %}
+            {% if not item.is_archived %}
+            <form action="{{ request.url_for('archive_memory', memory_id=item.id) }}" method="post" data-confirm="Archive this memory?">
+                <button class="danger-button" type="submit">Archive</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-layout">
+        <article class="detail-main">
+            <section>
+                <h2>Details</h2>
+                <p class="preserve-lines">{{ item.details or "No details saved." }}</p>
+            </section>
+
+            {% if item.notes or item.source_context %}
+            <section>
+                <h2>Extra Context</h2>
+                {% if item.source_context %}<p><strong>Source:</strong> {{ item.source_context }}</p>{% endif %}
+                {% if item.notes %}<p class="preserve-lines">{{ item.notes }}</p>{% endif %}
+            </section>
+            {% endif %}
+
+            <section>
+                <h2>History</h2>
+                {% if item.history %}
+                <ol class="history-list">
+                    {% for entry in item.history %}
+                    <li><span>{{ entry.date_time }}</span>{{ entry.text }}</li>
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <p>No history yet.</p>
+                {% endif %}
+            </section>
+        </article>
+
+        <aside class="detail-side">
+            <section>
+                <h2>Metadata</h2>
+                <dl>
+                    <div><dt>Action</dt><dd>{{ item.action_type|humanize }}</dd></div>
+                    <div><dt>Search Mode</dt><dd>{{ item.search_mode|humanize }}</dd></div>
+                    <div><dt>Reminder Type</dt><dd>{{ item.reminder_type|humanize }}</dd></div>
+                    <div><dt>Recurrence</dt><dd>{{ item.recurrence or "None" }}</dd></div>
+                </dl>
+            </section>
+
+            <section>
+                <h2>Dates</h2>
+                <dl>
+                    <div><dt>Created</dt><dd>{{ item.created_date or "Unknown" }}</dd></div>
+                    <div><dt>Updated</dt><dd>{{ item.updated_date or "Unknown" }}</dd></div>
+                    <div><dt>Due</dt><dd>{{ item.due_date or "None" }}</dd></div>
+                    <div><dt>Reminder</dt><dd>{{ item.reminder_datetime or "None" }}</dd></div>
+                    <div><dt>Completed</dt><dd>{{ item.completed_date or "None" }}</dd></div>
+                    <div><dt>Archived</dt><dd>{{ item.archived_date or "None" }}</dd></div>
+                </dl>
+            </section>
+
+            <section>
+                <h2>Tags</h2>
+                {% if item.tags %}
+                <div class="tag-row">
+                    {% for tag in item.tags %}
+                    <a class="tag" href="{{ search_url(request, 'tag:' ~ tag) }}">{{ tag }}</a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>None</p>
+                {% endif %}
+            </section>
+
+            <section>
+                <h2>Linked Entities</h2>
+                {% if item.linked_entities %}
+                <div class="entity-stack">
+                    {% for entity in item.linked_entities %}
+                    <a class="entity" href="{{ search_url(request, 'entity:' ~ entity.value) }}">{{ entity.type|humanize }}: {{ entity.value }}</a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>None</p>
+                {% endif %}
+            </section>
+
+            <section>
+                <h2>Search Hints</h2>
+                {% if item.search_hints %}
+                <div class="tag-row">
+                    {% for hint in item.search_hints %}
+                    <a class="tag" href="{{ search_url(request, hint) }}">{{ hint }}</a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>None</p>
+                {% endif %}
+            </section>
+        </aside>
+    </div>
+</section>
+{% endblock %}
